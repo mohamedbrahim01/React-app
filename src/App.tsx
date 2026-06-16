@@ -5,14 +5,15 @@ import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+const[Input , setInput] = useState("kareem")
+const [userName , setuserName]=useState({firstName:"ahmed",lastName:"mohamed"})
   return (
     <>
-    <button onClick={()=>setCount(count+1)}>increment</button>
-    <button onClick={()=>setCount(count-1)}>decrement</button>
-    <button onClick={()=>setCount(0)}>set default</button>
-    <h1>{count}</h1>
+      <input value ={Input} type="text" placeholder='enteryourName' onChange={(e)=> setInput(e.target.value)}  />
+      <button type='button' onClick={()=>setuserName(
+        prev => {return {...prev, lastName:"tamer"}})}>CahngeLastname</button>
+    <h1>{userName.firstName}</h1>
+    <h1>{userName.lastName}</h1>
     </>
   )
 }

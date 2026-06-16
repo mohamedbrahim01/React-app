@@ -1,0 +1,21 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import heroImg from './assets/hero.png'
+import './App.css'
+
+function App() {
+const[Input , setInput] = useState("")
+const [userName , setuserName]=useState({firstName:"ahmed",lastName:"mohamed"})
+  return (
+    <>
+      <input type="text" placeholder='enteryourName' value ={input} />
+      <button type='button' onClick={()=>setuserName(
+        prev => {return {...prev, lastName:"tamer"}})}>CahngeLastname</button>
+    <h1>{userName.firstName}</h1>
+    <h1>{userName.lastName}</h1>
+    </>
+  )
+}
+
+export default App
